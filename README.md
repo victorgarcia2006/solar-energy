@@ -1,13 +1,13 @@
 # Estimación de Energía Solar con Integración Numérica
 
-### Materiales
+## Materiales
 
 - **ESP32** (para conectividad WiFi y envío de datos)
 - **LDR + resistencia de 10kΩ** (para medir la luz solar)
 - **Pantalla LCD 16x2 con I²C** (para mostrar valores en tiempo real
 - **Módulo de tiempo real DS1302** (para medir el tiempo de cada intervalo)
 
-### Conceptos matemáticos
+## Conceptos matemáticos
 
 Para calcular la energía solar recibida en una superficie, se tiene que utilizar la siguiente integral:
 
@@ -67,6 +67,8 @@ $$
 1 \ W/m^2 \approx 120\ lux
 $$
 
+
+
 Haciendo el despeje tendríamos lo siguiente:
 
 $$
@@ -74,3 +76,84 @@ I = \frac{lux}{120}
 $$
 
  Con esto, ya se puede hacer la aproximación de la energía solar
+
+ ---
+
+## 🚀 System Overview
+
+This project integrates hardware, backend services and a mobile application to measure and visualize solar energy in real time.
+
+The system works as follows:
+
+1. The LDR sensor measures light intensity
+2. The ESP32 processes the signal and converts it into irradiance
+3. Numerical integration is applied to estimate solar energy
+4. Data is sent to a backend API
+5. A Flutter mobile app visualizes the data in real time
+
+---
+
+## 🧠 Architecture
+
+```
+LDR Sensor → ESP32 → API → Mobile App (Flutter)
+```
+
+## 🛠 Tech Stack
+### ⚡ Embedded / IoT
+- ESP32 (WiFi communication)
+- Arduino framework (C/C++)
+- Analog signal processing (LDR + voltage divider)
+- Real-time clock (DS1302)
+### 🌐 Backend
+- REST API for data ingestion
+- Data storage for time-series measurements
+### 📱 Mobile App
+- Flutter
+- Real-time data visualization
+- Graphing of:
+- Instant irradiance
+- Accumulated solar energy
+
+## 📊 Features
+- ☀️ Real-time irradiance measurement
+- ⚡ Solar energy estimation using numerical integration
+- 📡 Wireless data transmission (WiFi)
+- 📱 Mobile visualization of sensor data
+- 📈 Graphs of irradiance and energy over time
+- ⏱ Time-based sampling using RTC
+
+## 📸 Screenshots
+Add images of:
+- Circuit setup
+- Mobile app graphs
+- Real-time readings
+
+## 🧮 Numerical Methods
+- Trapezoidal rule for numerical integration
+- Discrete approximation of continuous physical phenomena
+- Time-series data processing
+
+## 💡 Key Engineering Challenges
+- Sensor calibration (LDR constants A and B)
+- Conversion from illuminance (lux) to irradiance
+- Noise reduction in analog readings
+- Synchronization of time intervals
+- Real-time data consistency
+
+## 🔬 Applications
+- Solar energy estimation
+- IoT-based environmental monitoring
+- Educational tool for numerical methods and physics
+- Smart energy systems
+
+## 🚀 Future Improvements
+- More accurate sensors (photodiodes / pyranometers)
+- Cloud deployment for data storage
+- Historical analytics dashboard
+- Machine learning for prediction of solar energy
+- Web dashboard for monitoring
+
+## 👨‍💻 Author
+Victor García
+Software Developer
